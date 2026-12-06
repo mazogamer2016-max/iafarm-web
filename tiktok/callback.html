@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<title>Conexión con TikTok · IA FARM</title>
+<link rel="stylesheet" href="../estilo.css">
+<style>
+  .codigo { font: 15px/1.4 ui-monospace, Consolas, monospace; word-break: break-all; padding: 12px;
+            border: 1px solid color-mix(in srgb, var(--fg) 20%, transparent); border-radius: 8px; }
+  button { font: inherit; padding: 8px 16px; margin-top: 12px; cursor: pointer; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Conexión con TikTok</h1>
+  <div id="ok" hidden>
+    <p>TikTok autorizó a IA FARM. Copia este código y pégalo en el archivo <code>.env</code>
+       del proyecto, en la línea <code>TIKTOK_AUTH_CODE=</code>. Caduca en unos minutos.</p>
+    <p class="codigo" id="codigo"></p>
+    <button id="copiar">Copiar código</button>
+  </div>
+  <div id="error" hidden>
+    <p>TikTok no autorizó la conexión: <strong id="motivo"></strong></p>
+  </div>
+  <p id="vacio">Esta página solo se usa al conectar la cuenta de TikTok del proyecto.</p>
+  <footer><a href="../privacidad.html">Política de privacidad</a> · <a href="../terminos.html">Términos</a></footer>
+</main>
+<script>
+  const q = new URLSearchParams(location.search);
+  const code = q.get("code"), err = q.get("error") || q.get("error_description");
+  if (code) {
+    document.getElementById("vacio").hidden = true;
+    document.getElementById("ok").hidden = false;
+    document.getElementById("codigo").textContent = code;
+    document.getElementById("copiar").onclick = () =>
+      navigator.clipboard.writeText(code).then(() => { document.getElementById("copiar").textContent = "Copiado ✓"; });
+    history.replaceState(null, "", location.pathname);   // quita el código de la barra de direcciones
+  } else if (err) {
+    document.getElementById("vacio").hidden = true;
+    document.getElementById("error").hidden = false;
+    document.getElementById("motivo").textContent = err;
+  }
+</script>
+</body>
+</html>
