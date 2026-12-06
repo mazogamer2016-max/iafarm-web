@@ -16,9 +16,17 @@
      propios canales de YouTube y otras redes sociales.</p>
 
   <h2>Datos a los que accede</h2>
-  <p>Con la autorización del propietario de la cuenta, la aplicación usa la API de YouTube únicamente para
-     subir videos y actualizar su información (título, descripción, privacidad y etiqueta de contenido
-     generado con IA) en los canales propios del proyecto.</p>
+  <p>Con la autorización del propietario de cada cuenta, la aplicación usa únicamente:</p>
+  <ul>
+    <li><strong>YouTube Data API</strong>: subir videos y actualizar su título, descripción, privacidad y
+        etiqueta de contenido generado con IA.</li>
+    <li><strong>API de Facebook e Instagram (Meta)</strong>: publicar Reels en la Página y la cuenta de
+        Instagram del proyecto.</li>
+    <li><strong>API de TikTok</strong> (Login Kit y Content Posting API): leer el nombre y la foto de perfil
+        de la cuenta del proyecto para mostrarla al publicar, y publicar videos en esa cuenta.</li>
+  </ul>
+  <p>Los tokens de acceso se guardan cifrados o en archivos locales del equipo del propietario y no se
+     comparten con nadie.</p>
 
   <h2>Datos que no recopila</h2>
   <p>La aplicación no recopila, vende ni comparte información personal de terceros.
